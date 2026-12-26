@@ -1,36 +1,42 @@
-# Application 3 - Agent 与 Harness
+# Agent 3 - Harness
 
 > [!NOTE]
-> 预计耗时：45 天
+> 预计耗时：60 天
+>
+> 待重构。
 
 ## 学习目的
 
+AI 的工程化在 26 年上半年进步神速，22 - 25 年的重心还在聊天机器人，现在的重心已经转向如何开发 Agent 了。
+
+不过尽管如此，我们还是需要了解一些其他的工程化应用，例如传统聊天机器人。
+
 本次作业聚焦于 Agent，或者更准确的说，聚焦于 Harness。Agent 的本质是 LLM + Harness。而 Harness 的构建是一项值得去研究的课题，经过前面和接下来的学习，我们希望你拥有设计 Harness 架构的能力并能够将你的想法落地去完成一项自由发挥的大作品。
 
-## 学习内容
+## 作业 - Agent 与 Harness
 
-- Agent
-- Harness
+### 文档 1 - Agent
 
-## 作业
+> [!NOTE]
+> 本节原先安排的是跟随 [learn-claude-code](https://github.com/shareAI-lab/learn-claude-code/blob/main/README-zh.md) 的 s01 到 s20 从 0 构建 Agent。根据反馈，它并不是非常好的学习资料，因此不必照搬其教程文档，学习重点在于理解代码背后的现代 agent 架构思路。本节因此由作业改为文档阅读，阅读材料更换为下面这本书，交付物是一篇阅读笔记。
 
-### 作业 1 - Agent Learning
-
-> 注意，learn-claude-code 根据反馈并不是非常好的学习资料，因此不必照搬其教程文档，学习重点在于理解代码背后的现代 agent 架构思路。
+[《深入理解 AI Agent：设计原理与工程实践》](https://github.com/bojieli/ai-agent-book)（李博杰 著）是一本开源的 Agent 工程书：全书围绕一个公式展开——Agent = LLM + 上下文 + 工具，10 章正文配 109 个可运行实验，正文、电子书与配套代码都在同一个仓库里。
 
 #### Potato Code
 
 Claude Code 是 Anthropic 公司推出的一款面向开发者的智能编程助手，在一次“意外”中被迫开源。
 
-[learn-claude-code](https://github.com/shareAI-lab/learn-claude-code/blob/main/README-zh.md) 是一个学习 Claude Code 的项目，旨在从 0 构建自己的 Agent。
+Potato Code 是这个故事的第一站：一个只会读写文件、执行命令、把报错读回去自己改的最小 Coding Agent，靠什么才能跑起来。
 
-你需要学习 learn-claude-code 的 s01 到 s04。
+阅读第 1 章（AI Agent 入门）、第 2 章（上下文工程）、第 4 章（工具）与第 5 章（Coding Agent 与通用 Agent）。
 
 #### Potato Code Pro
 
 Potato Code 的能力明显不足以满足天才程序员的 Coding 需求了，所以我们需要一个更加强大的智能编程助手，Potato Code Pro！
 
-你需要学习 learn-claude-code 的 s05 到 s11。
+Potato Code Pro 比 Potato Code 多出来的，是记住用户、接上知识库，以及处理文本之外的输入输出。
+
+阅读第 3 章（用户记忆和知识库）与第 6 章（交互：观察与动作空间的扩展）。
 
 #### Potato Code Ultra
 
@@ -38,15 +44,19 @@ Potato Code 的能力明显不足以满足天才程序员的 Coding 需求了，
 
 一刻都没有为 Potato Code Pro 的死亡哀悼，立刻赶到战场的是 Potato Code Ultra！
 
-你需要学习 learn-claude-code 的 s12 到 s20。
+走到这一步，你要关心的是它到底变强了没有、有没有在变强，以及多个 Agent 一起干活会发生什么。
+
+阅读第 7 章（Agent 的评估）、第 9 章（Agent 的持续进化）与第 10 章（多 Agent 协作）。
 
 #### 学习要求
 
-- 学习 learn-claude-code 的 s01 到 s20 的内容。
-- learn-claude-code 出于教学目的，其代码是采用单脚本形式，在实际工程中并不能这样做，因此你需要思考如何拆分各模块使其代码的更便于维护。
-- 我们并不要求你去跟着教程实现一个 claude-code demo，而是希望你去理解现代 agent 架构的构建思路。
+- 完成上面三个部分对应的章节。第 8 章（模型后训练）不做要求，它属于 [Agent 4](./agent4.md) 的内容，感兴趣可以自行阅读。
+- 书中的实验是按章提供的完整代码，但实际工程中不能把逻辑全堆在一个脚本里，因此你需要思考如何拆分各模块，使其更便于维护。
+- 我们并不要求你逐行复现书中的实验，而是希望你去理解现代 agent 架构的构建思路。
+- 读完后写一篇文档，阐述你对「Agent = LLM + 上下文 + 工具」的理解，以及你打算如何组织自己的 Agent 项目。
+- （Bonus）照着第 1 - 5 章，真正实现一个属于你自己的 Potato Code。
 
-### 作业 2 - 好玩的东西 Plus
+### 作业 1 - 好玩的东西 Plus
 
 你知道的，猫娘是一种软乎乎的、可爱的生物，但她们太久没有收到好玩的东西了。
 

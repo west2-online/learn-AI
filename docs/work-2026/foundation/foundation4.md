@@ -2,7 +2,7 @@
 
 ## 学习目的
 
-> 更多关于考核设计的思考，请参考 [ShaddockNH3 的博客](https://blog.attilio.cc/posts/post-9/)。
+> 更多关于考核设计的思考，请参考 [ShaddockNH3 的博客](https://blog.attilio.cc/posts/ai/think-2026/)。
 
 学习 AI 未来有两条出路，科研和应用。
 
@@ -30,7 +30,7 @@
 
 这里所指的后端方向不是 Python 后端。Python 后端在 AI 应用中常用于快速验证与模型服务层（推理接口），真正的 AI 应用上线，业务主链路仍需要 Go、Java、C++ 等后端语言。
 
-需要注意的是，Agent 并不只是后端。一个完整的 Agent = LLM + Harness（编排层，偏后端）+ 交互层（前端 / 客户端 / GUI Agent）+ 环境层（工具、MCP、computer-use）。让 Agent 去操作浏览器、桌面与手机，以及对话式 UI、Generative UI 等形态，依赖的都是前端与客户端能力，也是近几年 Agent 落地增长最快的方向之一，适合作为本科生的差异化作品集方向。应用方向的前端相关内容可以参考 [frontend](../others/frontend-routine.md)。
+需要注意的是，Agent 并不只是后端。一个完整的 Agent = LLM + Harness（编排层，偏后端）+ 交互层（前端 / 客户端 / GUI Agent）+ 环境层（工具、MCP、computer-use）。让 Agent 去操作浏览器、桌面与手机，以及对话式 UI、Generative UI 等形态，依赖的都是前端与客户端能力，也是近几年 Agent 落地增长最快的方向之一，适合作为本科生的差异化作品集方向。前端相关内容可以参考 [west2-online/learn-frontend](https://github.com/west2-online/learn-frontend)。
 
 不过无论你选择了科研还是应用，请记住：
 
@@ -43,4 +43,4 @@
 如果有时间，都可以学。
 
 - [科研方向](../research/)
-- [应用方向](../application/)
+- [Agent 方向](../agent/)

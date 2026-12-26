@@ -51,4 +51,4 @@
 
 欢迎扫码加入 AI 方向学习交流群，与其他学习者共同进步。
 
-![west2-AI-qrcode-2025](./assets/west2-AI-qrcode-2026.png)
+![west2-AI-qrcode-2026](./assets/west2-AI-qrcode-2026.png)

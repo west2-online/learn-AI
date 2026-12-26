@@ -1,4 +1,4 @@
-"""一个支持确定性测试的回合制战斗练习。"""
+"""娜比娅偷吃事件参考解答（支持确定性测试）。"""
 
 from __future__ import annotations
 
@@ -119,7 +119,7 @@ def main_battle_loop(
     pause_seconds: float = 0.0,
     max_turns: int = MAX_BATTLE_TURNS,
 ) -> BattleResult:
-    """运行战斗，并返回 ``nagato``、``nabiya`` 或 ``draw``。"""
+    """运行完整战斗，并返回 ``nagato``、``nabiya`` 或 ``draw``。"""
     if pause_seconds < 0:
         raise ValueError("暂停时间不能为负数")
     if max_turns <= 0:
@@ -144,25 +144,30 @@ def main_battle_loop(
             if check_critical_hit(base_damage):
                 base_damage *= 2
                 print("触发 BIG SEVEN：造成暴击伤害！")
-            nabiya_hp = apply_damage(base_damage=base_damage,
-                                      current_hp=nabiya_hp,
-                                      defense_bonus=nabiya_defense_bonus)
-            nabiya_defense_bonus = 0
-            print(f"长门造成了伤害，娜比娅剩余 {nabiya_hp} 点生命值。")
+            prev_hp = nabiya_hp
+            nabiya_hp = apply_damage(nabiya_hp, base_damage, nabiya_defense_bonus)
+            dealt = prev_hp - nabiya_hp
+            print(f"长门炮击造成 {dealt} 点实际伤害，娜比娅剩余 {nabiya_hp} 点生命值。")
         elif action == "defend":
             nagato_defense_bonus = calculate_defense_value(NAGATO_DEFEND_DICE)
-            print(f"长门进入防御姿态，获得 {nagato_defense_bonus} 点防御值。")
+            print(f"长门进入防御姿态，获得 {nagato_defense_bonus} 点威仪防御值。")
         else:
             if random.random() < SPECIAL_ATTACK_SUCCESS_RATE:
+                prev_hp = nabiya_hp
                 nabiya_hp = apply_damage(
-                    base_damage=SPECIAL_ATTACK_DAMAGE,
-                    current_hp=nabiya_hp,
-                    defense_bonus=nabiya_defense_bonus,
+                    nabiya_hp,
+                    SPECIAL_ATTACK_DAMAGE,
+                    nabiya_defense_bonus,
                 )
-                print(f"长门的特殊攻击成功，娜比娅剩余 {nabiya_hp} 点生命值。")
+                dealt = prev_hp - nabiya_hp
+                print(
+                    f"「四万神的守护」命中！造成 {dealt} 点实际伤害，娜比娅剩余 {nabiya_hp} 点生命值。"
+                )
             else:
-                print("长门的特殊攻击失败了，没有造成伤害。")
-            nabiya_defense_bonus = 0
+                print("「唔…失手了…」长门的特殊攻击失败了，没有造成伤害。")
+
+        # 娜比娅上一回合的防御仅持续至本次长门回合结束。
+        nabiya_defense_bonus = 0
 
         if is_battle_over(nagato_hp, nabiya_hp):
             break
@@ -173,16 +178,16 @@ def main_battle_loop(
 
         if enemy_action == "attack":
             enemy_damage = calculate_attack_damage(NABIYA_ATTACK_DICE)
-            nagato_hp = apply_damage(
-                base_damage=enemy_damage,
-                current_hp=nagato_hp,
-                defense_bonus=nagato_defense_bonus,
-            )
-            nagato_defense_bonus = 0
-            print(f"娜比娅发起攻击，长门剩余 {nagato_hp} 点生命值。")
+            prev_hp = nagato_hp
+            nagato_hp = apply_damage(nagato_hp, enemy_damage, nagato_defense_bonus)
+            dealt = prev_hp - nagato_hp
+            print(f"娜比娅发起反击，造成 {dealt} 点实际伤害，长门剩余 {nagato_hp} 点生命值。")
         else:
             nabiya_defense_bonus = calculate_defense_value(NABIYA_DEFEND_DICE)
             print(f"娜比娅进入防御姿态，获得 {nabiya_defense_bonus} 点防御值。")
+
+        # 长门本回合的威仪防御仅持续至娜比娅回合结束。
+        nagato_defense_bonus = 0
 
         turn += 1
         _pause(pause_seconds)
@@ -192,6 +197,8 @@ def main_battle_loop(
         print("\n长门获得胜利！")
     elif result == "nabiya":
         print("\n娜比娅获得胜利！")
-    else:
+    elif not is_battle_over(nagato_hp, nabiya_hp):
         print("\n战斗在达到回合上限后以平局结束。")
+    else:
+        print("\n双方同时倒下，战斗以平局结束。")
     return result
