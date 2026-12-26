@@ -24,7 +24,7 @@ def expect_cases(name, cases):
     for case_name, case in cases:
         try:
             result = case()
-        except Exception as error:
+        except Exception as error:  # noqa: BLE001
             result = False
             print_info(f"{case_name}：出现 {type(error).__name__}：{error}")
         results.append(result)
@@ -39,7 +39,7 @@ def raises_value_error(function):
         function()
     except ValueError:
         return True
-    except Exception:
+    except Exception:  # noqa: BLE001
         return False
     return False
 
@@ -58,16 +58,36 @@ total_checks = 0
 
 print("--- 战斗代码检查开始 ---\n")
 
-try:
-    status_output = io.StringIO()
-    with redirect_stdout(status_output):
-        battle.display_status("长门", 100, battle.NAGATO_MAX_HP)
-    status_text = status_output.getvalue().strip()
-    status_ok = status_text == f"[长门]HP: 100 / {battle.NAGATO_MAX_HP}"
-except Exception as error:
-    status_ok = False
-    print_info(f"display_status：出现 {type(error).__name__}：{error}")
-if print_check("display_status 按要求输出格式", status_ok):
+
+def _capture_status(name, current_hp, max_hp):
+    buf = io.StringIO()
+    with redirect_stdout(buf):
+        battle.display_status(name, current_hp, max_hp)
+    return buf.getvalue().strip()
+
+
+status_cases = [
+    (
+        "标准格式输出",
+        lambda: _capture_status("长门", 100, battle.NAGATO_MAX_HP)
+        == f"[长门]HP: 100 / {battle.NAGATO_MAX_HP}",
+    ),
+    (
+        "血量下限截断为 0",
+        lambda: _capture_status("娜比娅", -10, battle.NABIYA_MAX_HP)
+        == f"[娜比娅]HP: 0 / {battle.NABIYA_MAX_HP}",
+    ),
+    (
+        "血量上限截断为 max_hp",
+        lambda: _capture_status("长门", 999, battle.NAGATO_MAX_HP)
+        == f"[长门]HP: {battle.NAGATO_MAX_HP} / {battle.NAGATO_MAX_HP}",
+    ),
+    (
+        "max_hp <= 0 抛出 ValueError",
+        lambda: raises_value_error(lambda: battle.display_status("长门", 10, 0)),
+    ),
+]
+if expect_cases("display_status 按要求输出并校验边界", status_cases):
     passed_checks += 1
 total_checks += 1
 
@@ -79,6 +99,7 @@ if random_module is None:
 else:
     with patch.object(random_module, "randint", side_effect=[1, 6, 3]) as randint:
         dice_cases = [
+            ("0 个骰子返回 0", lambda: battle.roll_dice(0) == 0),
             ("固定骰子点数之和为 10", lambda: battle.roll_dice(3) == 10),
             ("每个骰子调用一次随机函数", lambda: randint.call_count == 3),
         ]
@@ -96,6 +117,7 @@ total_checks += 1
 action_cases = [
     ("长门生命值较低", lambda: battle.choose_nagato_action(29, 100) == "defend"),
     ("长门生命值边界", lambda: battle.choose_nagato_action(30, 19) == "special"),
+    ("双边界普通攻击", lambda: battle.choose_nagato_action(30, 20) == "attack"),
     ("娜比娅生命值较低", lambda: battle.choose_nagato_action(80, 19) == "special"),
     ("普通回合", lambda: battle.choose_nagato_action(80, 80) == "attack"),
     ("长门生命值低时优先防御", lambda: battle.choose_nagato_action(29, 19) == "defend"),
@@ -124,8 +146,7 @@ total_checks += 1
 critical_cases = [
     (
         "低于阈值一点",
-        lambda: battle.check_critical_hit(battle.CRITICAL_HIT_THRESHOLD - 1)
-        is False,
+        lambda: battle.check_critical_hit(battle.CRITICAL_HIT_THRESHOLD - 1) is False,
     ),
     (
         "正好达到阈值",
@@ -163,15 +184,11 @@ total_checks += 1
 invalid_damage = [
     (
         "负数基础伤害",
-        lambda: raises_value_error(
-            lambda: battle.calculate_final_damage(-1, 0)
-        ),
+        lambda: raises_value_error(lambda: battle.calculate_final_damage(-1, 0)),
     ),
     (
         "负数防御值",
-        lambda: raises_value_error(
-            lambda: battle.calculate_final_damage(1, -1)
-        ),
+        lambda: raises_value_error(lambda: battle.calculate_final_damage(1, -1)),
     ),
 ]
 if expect_cases("伤害函数拒绝非法数据", invalid_damage):
@@ -186,33 +203,57 @@ state_cases = [
     ("长门胜利", lambda: battle.get_battle_result(1, 0) == "nagato"),
     ("娜比娅胜利", lambda: battle.get_battle_result(0, 1) == "nabiya"),
     ("同时被击败为平局", lambda: battle.get_battle_result(0, 0) == "draw"),
+    ("双方均存活为平局", lambda: battle.get_battle_result(10, 10) == "draw"),
 ]
 if expect_cases("战斗状态函数", state_cases):
     passed_checks += 1
 total_checks += 1
 
 
+invalid_loop_cases = [
+    (
+        "负数暂停时间抛出 ValueError",
+        lambda: raises_value_error(lambda: battle.main_battle_loop(pause_seconds=-0.1)),
+    ),
+    (
+        "非正最大回合数抛出 ValueError",
+        lambda: raises_value_error(lambda: battle.main_battle_loop(max_turns=0)),
+    ),
+]
+if expect_cases("main_battle_loop 校验非法参数", invalid_loop_cases):
+    passed_checks += 1
+total_checks += 1
+
+
 main_ok = False
 main_error = None
+result = None
+draw_result = None
+output = io.StringIO()
 try:
     if random_module is None:
         raise AttributeError("longmen_vs_nabiya.py 没有导入 random")
-    with patch.object(random_module, "randint", return_value=6), patch.object(
-        random_module, "random", return_value=0.0
+    with (
+        patch.object(random_module, "randint", return_value=6),
+        patch.object(random_module, "random", return_value=0.0),
+        redirect_stdout(output),
     ):
-        output = io.StringIO()
-        with redirect_stdout(output):
-            result = battle.main_battle_loop(max_turns=10)
+        result = battle.main_battle_loop(max_turns=10)
+    with (
+        patch.object(random_module, "randint", return_value=1),
+        patch.object(random_module, "random", return_value=0.9),
+        redirect_stdout(io.StringIO()),
+    ):
+        draw_result = battle.main_battle_loop(max_turns=1)
     main_ok = True
-except Exception as error:
+except Exception as error:  # noqa: BLE001
     main_error = error
 
 if not main_ok:
     print_info(f"main_battle_loop：出现 {type(main_error).__name__}：{main_error}")
-    result = None
-    output = io.StringIO()
 main_cases = [
     ("确定性战斗可以产生胜者", lambda: result == "nagato"),
+    ("达到回合上限未分胜负返回平局", lambda: draw_result == "draw"),
     ("战斗输出包含回合信息", lambda: "第 1 回合" in output.getvalue()),
     ("战斗输出不包含错误回溯", lambda: "Traceback" not in output.getvalue()),
 ]

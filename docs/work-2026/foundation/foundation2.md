@@ -21,9 +21,9 @@ Matplotlib 是 Python 生态中比较经典的可视化工具。
 
 - 爬虫初步学习
   - 网页抓包工具的使用
-  - 网络请求的处理（requests 库的使用）
+  - 网络请求的处理（`requests` / `httpx` 库的使用，以及基本的异步并发与加速比概念）
   - 数据的提取（XPath、bs4、……）
-  - 操控浏览器（Selenium / Playwright / DrissionPage）的使用
+  - 操控浏览器（Playwright / DrissionPage / Selenium）的使用
   - 基本 API 调用
 
 - 数据分析基本工具学习
@@ -42,19 +42,43 @@ Matplotlib 是 Python 生态中比较经典的可视化工具。
 
 ## 学习要求
 
-对于爬虫，本轮学习内容不会有太高的要求（毕竟我们不是专门搞爬虫的）。你只需要掌握最基础的能力：使用 requests 发起请求、使用 XPath 等工具进行数据提取、使用更强大的浏览器模拟工具 Selenium（它能有效应对许多反爬机制），以及阅读文档并通过 API 获取数据。
+- 爬虫不求深挖（毕竟我们不是专门搞爬虫的），能做到这几件事就行：用 `requests` 发请求、用 XPath / bs4 等提取数据、用浏览器自动化工具（Playwright / DrissionPage，或较老的 Selenium）应对反爬，以及看懂文档或抓包直接调 API。
+- 掌握 `httpx` 异步并发的基本写法（配合 `asyncio.Semaphore` 控制并发度），并通过作业 1 理解 I/O 密集型任务与加速比。
+- 数据分析重点在熟练用工具而不是推算法原理：会用 NumPy 做数组创建、广播和向量化运算（能不用循环就不用）；会用 Pandas 读写入、清洗、筛选和分组聚合；会用 Matplotlib 画出折线图、柱状图、散点图等基础图表。
 
-对于 httpx 等支持并发的工具，这里不是重点（httpx 在非并发场景下和 requests 写法几乎一致）。因为后续爬虫大多基于 API，而这类 API 通常会有限速（比如一秒只能请求一次），不像福大教务处，只要你连接校园网就可以随便爬。
+## 推荐教程与参考资料
 
-虽说不是重点，但这门技术是你不得不掌握的知识。当某日陷入训练数据丢失，或者曾经写的爬虫脚本失效时，你得亲手去修改这些爬虫，让它们获取到正确的数据。
+### Python 爬虫
 
-对于数据分析，在完成本轮任务后你应当熟练掌握 NumPy 的核心操作，包括数组创建、索引切片、广播机制和向量化运算，能够使用 NumPy 进行高效的数值计算而不依赖低效的循环。
+爬虫推荐的教程包含内容较多，根据考核需求自行选择。
 
-深入理解 Pandas 的数据处理能力，能够熟练进行数据读写、清洗、筛选、分组聚合等操作，具备处理真实数据集的能力。
+1. [B 站视频](https://www.bilibili.com/video/BV1Yh411o7Sz)（观看到「药企实战」实战之前即可，注意其中 Ajax 相关的讲解）
+2. [50 分钟超快速入门 Python 爬虫](https://www.bilibili.com/video/BV1EHdUYEEEj)
+3. [Python3 网络爬虫开发实战教程](https://cuiqingcai.com/5052.html)
+4. [XPath 教程](https://www.runoob.com/xpath/xpath-syntax.html)
+5. 浏览器自动化教程：[Playwright Python](https://playwright.dev/python/)、[Selenium](https://www.selenium.dev/documentation/)
+6. 异步并发与请求库：[httpx 官方文档](https://www.python-httpx.org/)、[Python asyncio 文档](https://docs.python.org/zh-cn/3.12/library/asyncio.html)
+7. DevTools 的使用（[Edge](https://learn.microsoft.com/zh-cn/microsoft-edge/devtools-guide-chromium/elements-tool/elements-tool)、[Chrome](https://developer.chrome.com/docs/devtools?hl=zh-cn)）
 
-掌握 Matplotlib 等可视化工具的基本使用，能够绘制常见的统计图表如折线图、柱状图、散点图等，并将数据分析结果直观地呈现出来。你还应理解向量化思维的重要性，养成用数组操作替代循环的编程习惯，这对后续的机器学习和深度学习至关重要。
+### 数据分析工具教程
 
-本轮学习的重点在于工具的熟练应用而非算法原理，通过实际的数据分析任务来巩固这些工具的使用方法，为后续的特征工程和模型训练打下坚实基础。
+1. NumPy 速成（CS231n）：[Python NumPy Tutorial](https://cs231n.github.io/python-numpy-tutorial/)
+
+2. 菜鸟教程（中文）：
+   - [Pandas 教程](https://www.runoob.com/pandas/pandas-tutorial.html)
+   - [NumPy 教程](https://www.runoob.com/numpy/numpy-tutorial.html)
+
+3. Kaggle（Kaggle Learn）：
+   - [Kaggle Learn](https://www.kaggle.com/learn)
+   - Pandas 和 Data Visualization 这两门课，非常适合动手学习，强烈推荐。
+
+4. 深度探索（学有余力）：
+   - [UC Berkeley Data 8](https://www.data8.org/)：伯克利大学数据科学入门课。
+   - [UC Berkeley Data 100](https://ds100.org/)：更深入的数据科学原理与技术。
+
+5. 官方手册：
+   - [Pandas 官方文档](https://pandas.pydata.org/docs/)
+   - [NumPy 官方文档](https://numpy.org/doc/stable/)
 
 ## 作业 - 爬虫
 
@@ -84,6 +108,7 @@ Matplotlib 是 Python 生态中比较经典的可视化工具。
 4. （bonus）将附件爬取下来
 5. 上述内容一律要去除回车、括号等无用符号
 6. 将爬取内容存储到 CSV 文件中
+7. 改用 `httpx` 异步爬取，尽可能快地获取所有数据，要求越快越好，并简单计算一下加速比 $S = T_{\text{sync}} / T_{\text{async}}$
 
 如，对于 [关于 2026 年元旦放假课程调整的通知](https://jwch.fzu.edu.cn/info/1036/14431.htm) 而言，你需要最终爬取以下内容：
 
@@ -101,7 +126,7 @@ Matplotlib 是 Python 生态中比较经典的可视化工具。
 > [!TIP]
 > 使用校园网爬取不会遭到任何反爬机制。实际项目中，像作业 1 这样完全没有反爬机制的情况非常少见，你更多会遇到作业 2 - 4 及 bonus 中描述的场景。
 >
-> 此外，对于附件下载次数等动态加载的内容，requests 是无法获取到的，你需要使用阿贾克斯请求来获取，不可以使用 Selenium 等浏览器模拟工具来获取。
+> 此外，对于附件下载次数等动态加载的内容，requests 是无法获取到的，你需要使用 Ajax 请求来获取，在这轮不可以使用浏览器模拟工具来获取。
 >
 > 思考：爬下来一个数据就存进文件中和爬完之后再批量存入文件中有什么差别？如果在爬虫程序进行到一半的时候网络连接中断应该怎么办？请思考这个问题并根据这段文字修改你的爬虫程序。
 
@@ -113,7 +138,7 @@ Matplotlib 是 Python 生态中比较经典的可视化工具。
 
 可莉挥舞着小拳头，眼睛里闪烁着好奇的火花。
 
-但那个地方被一个看不见的「风墙」保护着，直接跑过去（requests）会被弹回来！琴团长说，那需要一种叫 Selenium 的「温和」的办法，就像派一个会隐身的嘟嘟可，悄悄地飞进去，把里面的「宝物」一个一个地抄在小本本上拿回来。
+但那个地方被一个看不见的「风墙」保护着，直接跑过去（requests）会被弹回来！琴团长说，那需要一种叫浏览器自动化的「温和」办法，就像派一个会隐身的嘟嘟可，悄悄地飞进去，把里面的「宝物」一个一个地抄在小本本上拿回来。
 
 知乎是一个神秘的地方，有的板块大佬云集，有的板块满是糟粕，但无一例外的是，它们都具有较强的反爬机制，因此寻常的 requests 请求很容易被 ban。
 
@@ -122,7 +147,7 @@ Matplotlib 是 Python 生态中比较经典的可视化工具。
 以下是你的任务：
 
 0. 学习 Playwright / DrissionPage，学有余力可以了解更为古老的 Selenium
-1. 仅要求对一个话题进行爬取（爬取 20 条问题，每个问题爬取 10 条回答即可），学有余力的可以从 [话题广场](https://www.zhihu.com/topics) 开始爬。
+1. 仅要求对一个话题进行爬取（爬取 10 条问题，每个问题爬取 10 条回答即可），学有余力的可以从 [话题广场](https://www.zhihu.com/topics) 开始爬。
 2. 将爬取内容存储到 CSV 文件中，格式为：问题名、问题具体内容、回答信息（只需要留下纯文字），学有余力的可以把评论也保留下来。
 
 > [!TIP]
@@ -138,7 +163,7 @@ Matplotlib 是 Python 生态中比较经典的可视化工具。
 
 她记得很清楚，开源之夏的网站前端背后，藏着一个可以直接返回项目列表的整洁接口。我们只要找到那个接口，就能拿到干干净净、排排坐好的 JSON 数据，这才是最聪明的做法呀~♪
 
-有些网页使用了前后端分离的技术，直接使用 requests 等库是无法获取到网页内容的，而使用 Selenium 等浏览器模拟工具又显得过于重型。
+有些网页使用了前后端分离的技术，直接使用 requests 等库是无法获取到网页内容的，而使用浏览器模拟工具又显得过于重型。
 
 幸运的是，这类网站一般会通过接口与后端进行数据交互，我们可以通过在浏览器控制台的 Network 中找到这些接口并进行请求，从而获取到我们想要的数据。
 
@@ -187,7 +212,7 @@ Matplotlib 是 Python 生态中比较经典的可视化工具。
 
 网址：[https://wiki.biligame.com/blhx/%E5%88%86%E7%B1%BB:%E6%96%B9%E6%A1%88%E8%88%B0%E5%A8%98](https://wiki.biligame.com/blhx/%E5%88%86%E7%B1%BB:%E6%96%B9%E6%A1%88%E8%88%B0%E5%A8%98)
 
-为了完成 ShaddockNH3 设计的 Application 最终完整版项目，可怜的 [Gemini](https://gemini.google.com/) 被当成黑奴一样，天天被 ShaddockNH3 驱使着爬取 Wiki 的内容。
+为了完成 ShaddockNH3 设计的 Agent 最终完整版项目，可怜的 [Gemini](https://gemini.google.com/) 被当成黑奴一样，天天被 ShaddockNH3 驱使着爬取 Wiki 的内容。
 
 Wiki 是一个开放的知识库，通常由社区成员共同维护和编辑。它允许用户创建、修改和链接页面，以便共享信息和知识。Wiki 通常具有版本控制功能，可以跟踪页面的历史变化，并允许用户回滚到之前的版本。
 
@@ -265,7 +290,7 @@ params = {
 
 ### 作业 1 - 福大教务处情报分析任务（Pandas）
 
-将上一轮作业 1 爬取到的数据进行分析与可视化，你需要完成以下任务：
+将上面爬虫部分作业 1 爬取到的数据进行分析与可视化，你需要完成以下任务：
 
 1. 请使用 Jupyter Notebook 的形式完成你的代码与分析报告，这能让你的分析过程一目了然
 2. 「通知人」都有谁？统计所有出现过的「通知人」，并计算他们各自发布的通知数量占总数的比例
@@ -384,36 +409,3 @@ $f(x) = \frac{L}{1 + e^{-k(x-x_0)}}$
 
 5. 结果展示：
    - 使用 `matplotlib` 显示原始图像与处理后的图像，便于直观比较效果。
-
-## 推荐教程与参考资料
-
-### Python 爬虫
-
-爬虫推荐的教程包含内容较多，根据考核需求自行选择。
-
-1. [B 站视频](https://www.bilibili.com/video/BV1Yh411o7Sz)（观看到「药企实战」实战之前即可，注意其中 Ajax 相关的讲解）
-2. [50 分钟超快速入门 Python 爬虫](https://www.bilibili.com/video/BV1EHdUYEEEj)
-3. [Python3 网络爬虫开发实战教程](https://cuiqingcai.com/5052.html)
-4. [XPath 教程](https://www.runoob.com/xpath/xpath-syntax.html)
-5. [Selenium 教程](https://www.selenium.dev/documentation/)
-6. DevTools 的使用（[Edge](https://learn.microsoft.com/zh-cn/microsoft-edge/devtools-guide-chromium/elements-tool/elements-tool)、[Chrome](https://developer.chrome.com/docs/devtools?hl=zh-cn)）
-
-### 数据分析工具教程
-
-1. NumPy 速成（CS231n）：[Python NumPy Tutorial](https://cs231n.github.io/python-numpy-tutorial/)
-
-2. 菜鸟教程（中文）：
-   - [Pandas 教程](https://www.runoob.com/pandas/pandas-tutorial.html)
-   - [NumPy 教程](https://www.runoob.com/numpy/numpy-tutorial.html)
-
-3. Kaggle（Kaggle Learn）：
-   - [Kaggle Learn](https://www.kaggle.com/learn)
-   - Pandas 和 Data Visualization 这两门课，非常适合动手学习，强烈推荐。
-
-4. 深度探索（学有余力）：
-   - [UC Berkeley Data 8](https://www.data8.org/)：伯克利大学数据科学入门课。
-   - [UC Berkeley Data 100](https://ds100.org/)：更深入的数据科学原理与技术。
-
-5. 官方手册：
-   - [Pandas 官方文档](https://pandas.pydata.org/docs/)
-   - [NumPy 官方文档](https://numpy.org/doc/stable/)

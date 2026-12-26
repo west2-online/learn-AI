@@ -9,7 +9,7 @@ Life is short, you need Python.
 
 如今，Python 是构建人工智能应用的首选语言之一。因此，熟练掌握其语法是开启 AI 之旅的必备基础。
 
-需要注意的是，不建议将主要精力投入到 [Python 后端](https://github.com/west2-online/learn-python) 开发上。Python 后端虽然开发效率高，适合快速原型验证和中小型项目，但在高并发场景下性能表现不如 [Go](https://github.com/west2-online/learn-go) 和 [Java](https://github.com/west2-online/learn-java)，且在企业级应用和就业市场中的竞争力相对较弱。
+需要注意的是，从求职竞争力出发，不建议将全部精力只投入到 [Python 后端](https://github.com/west2-online/learn-python) 开发上（不过作为理解工程架构与 Agent 服务化的基础，依然值得掌握）。Python 后端虽然开发效率高，适合快速原型验证和中小型项目，但在高并发场景下性能表现不如 [Go](https://github.com/west2-online/learn-go) 和 [Java](https://github.com/west2-online/learn-java)，在传统后端岗位的就业市场中竞争力相对较弱。
 
 Python 也有前端框架（如 Streamlit），适合快速搭建数据展示和 AI 演示应用，但功能和生态远不如 JavaScript / TypeScript 生态系统完善。因此，若要从事专业的 [前端开发](https://github.com/west2-online/learn-frontend)，建议学习主流前端技术栈。
 
@@ -20,7 +20,42 @@ Python 也有前端框架（如 Streamlit），适合快速搭建数据展示和
 
 ## 学习要求
 
-本轮考核的目的在于让你初步接触面向对象编程的思想，并且对终端的使用有一个认知。
+- 掌握基本终端操作，弄明白编辑器右上角的运行按钮在做什么
+- 完成全部文档任务（文档 1、文档 2），笔记需要用自己的话整理，不要直接让 AI 全篇代写
+- 完成作业 1，并从作业 2 - 4 中至少选两个完成
+- 作业 2 - 4 必须使用 Type Hint，并通过 Pylance 或同等类型检查工具的检查
+
+## 推荐教程与参考资料
+
+### 终端的相关使用
+
+1. [Linux 基本命令](https://www.runoob.com/linux/linux-command-manual.html)
+2. [Windows PowerShell 基本命令](https://learn.microsoft.com/zh-cn/powershell/)
+3. [missing semester](https://missing.csail.mit.edu/)（推荐）
+4. [missing semester b 站搬运视频](https://www.bilibili.com/video/BV1CkArz1E4o/?spm_id_from=333.337.search-card.all.click)（推荐）
+5. [missing semester 油管](https://www.youtube.com/playlist?list=PLyzOVJj3bHQunmnnTXrNbZnBaCA-ieK4L)
+6. [Shell 基础及 CLI 工具推荐 | 实用技能拾遗第一讲 | 浙江大学计算机学院朋辈辅学【直播回放】_哔哩哔哩_bilibili](https://www.bilibili.com/video/BV1T84y1w7wB)
+
+除此之外，对于大一的同学，一些计算机的基本常识可以学习一下上述课程中的一个
+
+### Python 面向对象基础
+
+见 [Foundation 0](./foundation0.md) 的推荐教程与参考资料部分。
+
+### CS61A
+
+这里给这门课写一个简单的入门。
+
+由于 2024 年政策的变动，CS61A 改为只对伯克利学生内部开放（视频和课本是公开的），所以如果你想写这门课，请入群下载压缩包。
+
+每年的 lab 都大差不差，所以写哪一年的都无所谓。
+
+需要注意的是，必须得按照对应年份的网页去做对应的 lab，对某些代码实现的要求，每年都会变化。
+
+此外需要注意虚拟环境的配置。
+
+1. [CS61A 课本](https://www.composingprograms.com/)
+2. [CS61A 课本翻译](https://composingprograms.netlify.app/)
 
 ## 作业
 
@@ -50,7 +85,7 @@ Python 也有前端框架（如 Streamlit），适合快速搭建数据展示和
 
 这份文档需要在你完成作业 1 及自选的作业（作业 2 - 4 中至少两个）后完成。
 
-写一篇文档阐述一下你在作业中碰到的和终端相关的问题，并且解释 VS Code / Pycharm 右上角的三角形运行按钮（如果有的话）是什么意思。
+写一篇文档阐述一下你在作业中碰到的和终端相关的问题，并且解释 VS Code / PyCharm 右上角的三角形运行按钮（如果有的话）是什么意思。
 
 ### 作业 1 - 娜比娅偷吃事件
 
@@ -62,7 +97,7 @@ Python 也有前端框架（如 Streamlit），适合快速搭建数据展示和
 
 你的任务，就是为长门大人编写战斗的核心逻辑，帮助她赶跑偷吃的娜比娅！
 
-阅读 [Nabia_Snack_Incident/README.md](./Nabia_Snack_Incident/README.md)，根据指引完成 `longmen_vs_nabia.py` 中的 12 个函数。
+阅读 [Nabia_Snack_Incident/README.md](./Nabia_Snack_Incident/README.md)，根据指引完成 `longmen_vs_nabiya.py` 中的 12 个函数。
 
 这份作业并不难，只涉及到 `if`、`else`、`while`。
 
@@ -110,7 +145,7 @@ Python 也有前端框架（如 Streamlit），适合快速搭建数据展示和
 
 这是 JadeMelody 设计的 4 个宝可梦：
 
-- 皮卡丘（PikaChu）
+- 皮卡丘（Pikachu）
 
 ![皮卡丘](../../../assets/BE1707F2-C858-4085-8A9C-1C282825D0D1.jpeg)
 
@@ -185,7 +220,7 @@ HP：80 攻击力：35 防御力：15 属性：火 躲闪率：10%
 完成后写一个 README.md 文件介绍玩法，一同上传 GitHub。
 
 > [!TIP]
-> 在 [示例代码](./Pokemon_Example) 文件夹中有示例代码（已经实现了一个宝可梦，你们只需要在 JadeMelody 的基础上添加更多内容即可）。阅读代码也是一个需要大家多多锻炼的技能。你们可以发挥自己的创造力，实现更多功能，做得 fancy 一点，到时候再写一个 Markdown 文档放在你的 GitHub 仓库里。
+> 在 [示例代码](./Pokemon_Example) 文件夹中有示例代码（已经实现了一个宝可梦，你们只需要在 JadeMelody 的基础上添加更多内容即可）。阅读代码也是一个需要大家多多锻炼的技能。你们可以发挥自己的创造力，实现更多功能，做得 fancy 一点，到时候写一个 Markdown 文档一并按 [作业提交说明](../../commit/work-commit.md) 提交到 `collection-ai` 仓库。
 >
 > JadeMelody 的代码中依旧有许多不足之处，可以多多完善，当然也可以自行从零开始设计（在面向对象程序设计中，每个人都会有不一样的思路，而每个思路都会有可取之处，大家也可以在群里多多交流）。
 
@@ -209,35 +244,3 @@ CS61A 是一门大学级别的计算机科学导论课，它将带你深入探�
 
 > [!NOTE]
 > 这是一个长期任务，不要求在本轮内完成，但也应该在 Foundation 结束之前完成。
-
-## 推荐教程与参考资料
-
-### 终端的相关使用
-
-1. [Linux 基本命令](https://www.runoob.com/linux/linux-command-manual.html)
-2. [Windows PowerShell 基本命令](https://learn.microsoft.com/zh-cn/powershell/)
-3. [missing semester](https://missing.csail.mit.edu/)（推荐）
-4. [missing semester b 站搬运视频](https://www.bilibili.com/video/BV1CkArz1E4o/?spm_id_from=333.337.search-card.all.click)（推荐）
-5. [missing semester 油管](https://www.youtube.com/playlist?list=PLyzOVJj3bHQunmnnTXrNbZnBaCA-ieK4L)
-6. [Shell 基础及 CLI 工具推荐 | 实用技能拾遗第一讲 | 浙江大学计算机学院朋辈辅学【直播回放】_哔哩哔哩_bilibili](https://www.bilibili.com/video/BV1T84y1w7wB)
-
-除此之外，对于大一的同学，一些计算机的基本常识请学习一下上述课程中的一个
-
-### Python 面向对象基础
-
-见 [Foundation 0](./foundation0.md) 的推荐教程与参考资料部分。
-
-### CS61A
-
-这里给这门课写一个简单的入门。
-
-由于 2024 年政策的变动，CS61A 改为只对伯克利学生内部开放（视频和课本是公开的），所以如果你想写这门课，请入群下载压缩包。
-
-每年的 lab 都大差不差，所以写哪一年的都无所谓。
-
-需要注意的是，必须得按照对应年份的网页去做对应的 lab，对某些代码实现的要求，每年都会变化。
-
-此外需要注意虚拟环境的配置。
-
-1. [CS61A 课本](https://www.composingprograms.com/)
-2. [CS61A 课本翻译](https://composingprograms.netlify.app/)

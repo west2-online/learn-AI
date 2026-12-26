@@ -1,2 +1,50 @@
+# macOS / Windows 系统文件
 .DS_Store
-__pycache__
+Thumbs.db
+Desktop.ini
+
+# Python / uv / pytest / 静态检查缓存
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+build/
+
+# SQLite 与本地运行数据
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+data/
+
+# Node / pnpm / Vite 前端产物
+node_modules/
+dist/
+.vite/
+*.local
+npm-debug.log*
+pnpm-debug.log*
+
+# 环境变量与密钥（严禁提交）
+.env
+.env.*
+!.env.example
+
+# 编辑器与临时文件
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# 出题人留存答案与原版需求（禁止推至学生可见仓库）
+docs/work-2026/agent/**/private/
+docs/work-2026/agent/jinjiang-building/
